@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Brain Booster Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+  }
+
+  .game-box {
+    background: rgba(0,0,0,0.3);
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  .score {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  .number-display {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 20px 0;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .option {
+    background: #fff;
+    color: #333;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+  }
+
+  .option:hover {
+    background: #ffd86b;
+    transform: scale(1.05);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .message {
+    margin-top: 15px;
+    font-size: 1.1rem;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #00cec9;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #00b3ad;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+  <h1>🧠 Brain Booster</h1>
+  <div class="score">Score: <span id="score">0</span></div>
+
+  <div id="number" class="number-display">---</div>
+
+  <div id="options" class="options hidden"></div>
+
+  <div id="message" class="message"></div>
+
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<script>
+  let score = 0;
+  let correctNumber;
+  let showTime = 2000;
+
+  function startGame() {
+    score = 0;
+    showTime = 2000;
+    document.getElementById("score").textContent = score;
+    nextRound();
+  }
+
+  function nextRound() {
+    document.getElementById("message").textContent = "";
+    document.getElementById("options").classList.add("hidden");
+
+    correctNumber = Math.floor(Math.random() * 90) + 10;
+    document.getElementById("number").textContent = correctNumber;
+
+    setTimeout(() => {
+      document.getElementById("number").textContent = "❓";
+      showOptions();
+    }, showTime);
+  }
+
+  function showOptions() {
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+    optionsDiv.classList.remove("hidden");
+
+    let options = new Set();
+    options.add(correctNumber);
+
+    while (options.size < 4) {
+      options.add(Math.floor(Math.random() * 90) + 10);
+    }
+
+    [...options].sort(() => Math.random() - 0.5).forEach(num => {
+      const div = document.createElement("div");
+      div.className = "option";
+      div.textContent = num;
+      div.onclick = () => checkAnswer(num);
+      optionsDiv.appendChild(div);
+    });
+  }
+
+  function checkAnswer(selected) {
+    if (selected === correctNumber) {
+      score++;
+      showTime = Math.max(800, showTime - 100);
+      document.getElementById("message").textContent = "✅ Correct!";
+    } else {
+      document.getElementById("message").textContent = "❌ Wrong! Game Over.";
+      document.getElementById("number").textContent = correctNumber;
+      document.getElementById("options").classList.add("hidden");
+      return;
+    }
+
+    document.getElementById("score").textContent = score;
+
+    setTimeout(nextRound, 1000);
+  }
+</script>
+
+</body>
+</html>

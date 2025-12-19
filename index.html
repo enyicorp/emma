@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PlayVerse – Apps & Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --primary: #6c5ce7;
+      --secondary: #00cec9;
+      --dark: #1e1e2f;
+      --light: #f5f6fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background: white;
+      color: var(--primary);
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+      color: white;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+      color: var(--dark);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .card button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background: var(--secondary);
+    }
+
+    .cta {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head><body>
+
+  <!-- HERO -->
+  <header>
+    <h1>PlayVerse</h1>
+    <p>Discover amazing apps & addictive games in one place</p>
+    <a href="#apps" class="btn">Explore Now</a>
+  </header>
+
+  <!-- APPS & GAMES -->
+  <section id="apps">
+    <h2 class="section-title">Popular Apps & Games</h2>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🎮</div>
+        <h3>Galaxy Runner</h3>
+        <p>Run, jump and survive through space adventures.</p>
+        <a href="GalaxyRunner.html"><button>play</button></a> 
+      </div>
+
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>Brain Boost</h3>
+        <p>Train your brain with fun and challenging puzzles.</p>
+        <a href="brainbooster.html"><button onclick="download(')">play</button></a>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎵</div>
+        <h3>Beat Master</h3>
+        <p>Feel the rhythm and master the music beats.</p>
+        <button onclick="download('Beat Master')">play</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Daily Planner</h3>
+        <p>Organize your tasks and boost productivity.</p>
+        <a href="dailyplanner.html"><button onclick="download('Daily Planner')">play</button></a>
+        <
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Ready to play and explore?</h2>
+    <p>Join thousands of users enjoying our apps & games</p>
+    <br>
+    <a href="#" class="btn">Get Started</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 PlayVerse. All rights reserved.
+  </footer>
+
+  <script>
+    function download(appName) {
+      alert("🚀 Starting download for " + appName + "!");
+    }
+  </script>
+
+</body>
+</html>
